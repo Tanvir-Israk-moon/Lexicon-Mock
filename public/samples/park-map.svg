@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" font-family="Arial, sans-serif" font-size="14">
+  <rect width="520" height="420" fill="#eef6e9"/>
+  <text x="260" y="24" text-anchor="middle" font-weight="bold" font-size="16">Greenfield Nature Park</text>
+  <g fill="#7fb069" opacity=".7"><circle cx="170" cy="70" r="16"/><circle cx="200" cy="60" r="18"/><circle cx="320" cy="62" r="17"/><circle cx="350" cy="72" r="15"/><circle cx="230" cy="70" r="14"/><circle cx="290" cy="74" r="14"/></g>
+  <text x="260" y="98" text-anchor="middle" fill="#3f6b2c">woods</text>
+  <ellipse cx="260" cy="225" rx="120" ry="75" fill="#a8d4f0" stroke="#5a9bc8"/>
+  <text x="260" y="230" text-anchor="middle" fill="#2c6a94">Lake</text>
+  <ellipse cx="300" cy="200" rx="18" ry="11" fill="#cfe8b8" stroke="#5a9bc8"/>
+  <path d="M260 400 V320 M260 320 C120 320 110 140 260 130 C410 140 400 320 260 320 M260 130 V60" stroke="#b9a37a" stroke-width="6" fill="none"/>
+  <rect x="225" y="385" width="70" height="26" rx="4" fill="#12355b"/><text x="260" y="403" fill="#fff" text-anchor="middle">Entrance</text>
+  <g font-weight="bold" fill="#fff">
+    <circle cx="170" cy="370" r="15" fill="#0f9d8a"/><text x="170" y="375" text-anchor="middle">A</text>
+    <circle cx="350" cy="370" r="15" fill="#0f9d8a"/><text x="350" y="375" text-anchor="middle">B</text>
+    <circle cx="100" cy="230" r="15" fill="#0f9d8a"/><text x="100" y="235" text-anchor="middle">C</text>
+    <circle cx="420" cy="230" r="15" fill="#0f9d8a"/><text x="420" y="235" text-anchor="middle">D</text>
+    <circle cx="165" cy="140" r="15" fill="#0f9d8a"/><text x="165" y="145" text-anchor="middle">E</text>
+    <circle cx="355" cy="140" r="15" fill="#0f9d8a"/><text x="355" y="145" text-anchor="middle">F</text>
+    <circle cx="300" cy="200" r="13" fill="#0f9d8a"/><text x="300" y="205" text-anchor="middle">G</text>
+    <circle cx="260" cy="45" r="15" fill="#0f9d8a"/><text x="260" y="50" text-anchor="middle">H</text>
+  </g>
+  <text x="470" y="40" text-anchor="middle">N ↑</text>
+</svg>

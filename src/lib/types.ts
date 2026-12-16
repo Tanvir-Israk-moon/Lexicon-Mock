@@ -1,94 +1,156 @@
-export type Module = "listening" | "reading" | "writing" | "speaking";
+// Content model for every mock test. Tests are stored as JSON in the database,
+// so this file is the single source of truth for the CMS, the exam pages and grading.
 
-export type Question =
-  | {
-      id: string;
-      type: "mcq";
-      prompt: string;
-      options: string[];
-      /** The letter of the correct option, e.g. "B". */
-      answer: string;
-    }
-  | {
-      id: string;
-      type: "tfng";
-      prompt: string;
-      answer: "TRUE" | "FALSE" | "NOT GIVEN";
-    }
-  | {
-      id: string;
-      type: "ynng";
-      prompt: string;
-      answer: "YES" | "NO" | "NOT GIVEN";
-    }
-  | {
-      id: string;
-      type: "gap";
-      /** Use ___ to show where the gap is. */
-      prompt: string;
-      /** Every accepted spelling. Matching ignores case and extra spaces. */
-      answer: string[];
-    };
+export type ModuleName = "listening" | "reading" | "writing";
+export type Variant = "academic" | "general";
+export const MODULES: ModuleName[] = ["listening", "reading", "writing"];
 
-export type QuestionGroup = {
+export interface Option {
+  key: string;
+  text: string;
+}
+
+interface GroupBase {
+  id: string;
   instructions: string;
-  questions: Question[];
-};
+}
 
-export type ReadingSection = {
-  title: string;
-  passage: string[];
-  groups: QuestionGroup[];
-};
+/** Multiple choice, one answer per question. Answers are option letters (A, B, C...). */
+export interface McqGroup extends GroupBase {
+  type: "mcq";
+  questions: { id: string; text: string; options: string[]; answer?: string }[];
+}
 
-export type ListeningSection = {
-  title: string;
-  /** Path to an audio file in /public, e.g. "/audio/test-1-part-1.mp3". */
-  audioUrl?: string;
-  /** Read aloud by the browser when there is no audio file. Also shown in the review. */
-  transcript: string[];
-  groups: QuestionGroup[];
-};
+/** Multiple choice where the candidate chooses TWO (or more) letters. Worth one mark per correct letter. */
+export interface McqMultiGroup extends GroupBase {
+  type: "mcq_multi";
+  text: string;
+  options: string[];
+  choose: number;
+  answers?: string[];
+}
 
-export type WritingTask = {
+export interface TfngGroup extends GroupBase {
+  type: "tfng" | "ynng";
+  questions: { id: string; text: string; answer?: string }[];
+}
+
+export type MatchingVariant =
+  | "headings"
+  | "information"
+  | "features"
+  | "sentence_endings"
+  | "map"
+  | "classification";
+
+export interface MatchingGroup extends GroupBase {
+  type: "matching";
+  variant: MatchingVariant;
+  optionsTitle?: string;
+  options: Option[];
+  image?: string;
+  allowReuse: boolean;
+  questions: { id: string; text: string; answer?: string }[];
+}
+
+export type CompletionLayout =
+  | "sentences"
+  | "summary"
+  | "notes"
+  | "form"
+  | "table"
+  | "flowchart"
+  | "diagram"
+  | "short_answer";
+
+/**
+ * Gap-fill of any shape. The template is plain text with blanks written as [[id]].
+ * Lines starting with "# " are headings, "- " bullets, and "| a | b |" table rows.
+ * Each blank lists accepted answers; "(the) museum" accepts both "museum" and "the museum".
+ */
+export interface CompletionGroup extends GroupBase {
+  type: "completion";
+  layout: CompletionLayout;
+  heading?: string;
+  template: string;
+  image?: string;
+  wordBank?: Option[];
+  blanks: { id: string; answers: string[] }[];
+}
+
+export type QuestionGroup = McqGroup | McqMultiGroup | TfngGroup | MatchingGroup | CompletionGroup;
+
+export interface Paragraph {
+  label?: string;
+  text: string;
+}
+
+export interface ReadingPassage {
   id: string;
   title: string;
-  prompt: string[];
-  /** Optional table shown with the prompt (Task 1 data). */
-  table?: { caption: string; headers: string[]; rows: string[][] };
+  subtitle?: string;
+  paragraphs: Paragraph[];
+  groups: QuestionGroup[];
+}
+
+export interface ListeningPart {
+  id: string;
+  title: string;
+  context?: string;
+  audioUrl?: string;
+  /** One line per utterance: "Speaker: words". Read aloud by the browser when there is no audio file. */
+  transcript?: string;
+  groups: QuestionGroup[];
+}
+
+export interface WritingTask {
+  id: string;
+  title: string;
+  prompt: string;
+  image?: string;
+  table?: { caption?: string; headers: string[]; rows: string[][] };
   minWords: number;
   suggestedMinutes: number;
-};
+}
 
-export type SpeakingPart = {
-  title: string;
-  instructions: string;
-  prompts: string[];
-  prepSeconds: number;
-  speakSeconds: number;
-};
+export interface ReadingContent {
+  passages: ReadingPassage[];
+}
+export interface ListeningContent {
+  parts: ListeningPart[];
+}
+export interface WritingContent {
+  tasks: WritingTask[];
+}
+export type TestContent = ReadingContent | ListeningContent | WritingContent;
 
-type TestBase = {
+export interface TestDoc {
   id: string;
   title: string;
+  module: ModuleName;
+  variant: Variant;
   description: string;
   durationMinutes: number;
-};
+  status: "draft" | "published";
+  content: TestContent;
+}
 
-export type ReadingTest = TestBase & { module: "reading"; sections: ReadingSection[] };
-export type ListeningTest = TestBase & { module: "listening"; sections: ListeningSection[] };
-export type WritingTest = TestBase & { module: "writing"; tasks: WritingTask[] };
-export type SpeakingTest = TestBase & { module: "speaking"; parts: SpeakingPart[] };
+export type Answers = Record<string, string | string[]>;
 
-export type Test = ReadingTest | ListeningTest | WritingTest | SpeakingTest;
+export interface CriterionScores {
+  ta: number; // Task achievement / response
+  cc: number; // Coherence and cohesion
+  lr: number; // Lexical resource
+  gra: number; // Grammatical range and accuracy
+}
 
-export type Attempt = {
-  id: string;
-  testId: string;
-  module: Module;
-  startedAt: string;
-  finishedAt: string;
-  /** Question id -> answer (reading/listening) or task id -> essay (writing). */
-  answers: Record<string, string>;
-  score?: { correct: number; total: number; band: number };
+export interface WritingFeedback {
+  tasks: Record<string, CriterionScores & { comment: string }>;
+  overallComment: string;
+}
+
+export const MODULE_INFO: Record<ModuleName, { label: string; minutes: number; blurb: string }> = {
+  listening: { label: "Listening", minutes: 30, blurb: "4 parts, 40 questions. Audio plays once in exam mode." },
+  reading: { label: "Reading", minutes: 60, blurb: "3 passages, 40 questions. Highlight text as you read." },
+  writing: { label: "Writing", minutes: 60, blurb: "Task 1 (150 words) and Task 2 (250 words)." },
 };
