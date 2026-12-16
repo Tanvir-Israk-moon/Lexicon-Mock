@@ -1,0 +1,44 @@
+{
+  "id": "writing-sample-1",
+  "module": "writing",
+  "title": "Writing Sample 1: Academic Tasks 1 and 2",
+  "description": "A Task 1 table report and a Task 2 opinion essay. Original Lexicon sample content.",
+  "durationMinutes": 60,
+  "tasks": [
+    {
+      "id": "task1",
+      "title": "Task 1",
+      "prompt": [
+        "You should spend about 20 minutes on this task.",
+        "The table below shows the percentage of people in four age groups who used three types of transport to travel to work in one city in 2005 and 2025.",
+        "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+        "Write at least 150 words."
+      ],
+      "table": {
+        "caption": "Main way of travelling to work (% of each age group)",
+        "headers": ["Age group", "Car 2005", "Car 2025", "Public transport 2005", "Public transport 2025", "Bicycle 2005", "Bicycle 2025"],
+        "rows": [
+          ["18–29", "41", "22", "45", "51", "14", "27"],
+          ["30–44", "58", "39", "33", "41", "9", "20"],
+          ["45–59", "63", "52", "30", "36", "7", "12"],
+          ["60+", "55", "50", "42", "45", "3", "5"]
+        ]
+      },
+      "minWords": 150,
+      "suggestedMinutes": 20
+    },
+    {
+      "id": "task2",
+      "title": "Task 2",
+      "prompt": [
+        "You should spend about 40 minutes on this task.",
+        "Some people believe that universities should focus on preparing students for specific jobs. Others think that universities should give students a broad general education.",
+        "Discuss both views and give your own opinion.",
+        "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        "Write at least 250 words."
+      ],
+      "minWords": 250,
+      "suggestedMinutes": 40
+    }
+  ]
+}

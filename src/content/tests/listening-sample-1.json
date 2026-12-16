@@ -1,0 +1,54 @@
+{
+  "id": "listening-sample-1",
+  "module": "listening",
+  "title": "Listening Sample 1: Joining a Sports Centre",
+  "description": "One Part 1-style conversation with 10 questions. Until a recorded audio file is added, the browser reads the script aloud. Original Lexicon sample content.",
+  "durationMinutes": 10,
+  "sections": [
+    {
+      "title": "Part 1: Joining a Sports Centre",
+      "transcript": [
+        "Receptionist: Good morning, Riverside Sports Centre. How can I help you?",
+        "Caller: Hi. I'd like to join the centre, please. Could you tell me about the membership options?",
+        "Receptionist: Of course. We have three types. Standard membership is thirty-five pounds a month and gives you the gym and the pool. Premium is fifty pounds a month and also includes all fitness classes. And there's an off-peak membership for twenty-two pounds, which you can use before four in the afternoon on weekdays.",
+        "Caller: I work during the day, so off-peak won't suit me. I think I'd like Premium, because I'm interested in the yoga classes.",
+        "Receptionist: Good choice. Let me take some details. What's your full name?",
+        "Caller: It's Daniel Okafor. That's O-K-A-F-O-R.",
+        "Receptionist: Thank you. And your address?",
+        "Caller: Forty-two Mill Lane, Hartford.",
+        "Receptionist: And the postcode?",
+        "Caller: H-T-seven, four-B-Q.",
+        "Receptionist: Great. Now, there is a one-off joining fee of fifteen pounds, but it's waived if you sign up for twelve months.",
+        "Caller: I'll sign up for twelve months, then.",
+        "Receptionist: Perfect. All new members have a free induction session with a trainer. When would you like that?",
+        "Caller: Is Thursday evening possible?",
+        "Receptionist: Yes, we have a slot at seven fifteen on Thursday.",
+        "Caller: That's fine.",
+        "Receptionist: Please bring a towel and a photo for your membership card. Oh, and parking is free for members, but you'll need to register your car number plate at reception.",
+        "Caller: Thanks, I'll do that on Thursday."
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 1–6. Complete the form. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "questions": [
+            { "id": "l1", "type": "gap", "prompt": "Standard membership: £___ per month", "answer": ["35", "thirty-five", "thirty five"] },
+            { "id": "l2", "type": "gap", "prompt": "Off-peak use: before ___ p.m. on weekdays", "answer": ["4", "four"] },
+            { "id": "l3", "type": "gap", "prompt": "Surname: ___", "answer": ["Okafor"] },
+            { "id": "l4", "type": "gap", "prompt": "Address: 42 ___ Lane, Hartford", "answer": ["Mill"] },
+            { "id": "l5", "type": "gap", "prompt": "Postcode: ___", "answer": ["HT7 4BQ", "HT74BQ"] },
+            { "id": "l6", "type": "gap", "prompt": "Induction: Thursday at ___", "answer": ["7.15", "7:15", "seven fifteen", "7.15pm", "7:15pm", "7.15 p.m."] }
+          ]
+        },
+        {
+          "instructions": "Questions 7–10. Choose the correct letter, A, B or C.",
+          "questions": [
+            { "id": "l7", "type": "mcq", "prompt": "Which membership does the caller choose?", "options": ["A. Standard", "B. Premium", "C. Off-peak"], "answer": "B" },
+            { "id": "l8", "type": "mcq", "prompt": "Why does he choose it?", "options": ["A. It includes the pool.", "B. It is the cheapest option.", "C. It includes yoga classes."], "answer": "C" },
+            { "id": "l9", "type": "mcq", "prompt": "The joining fee is not charged if members", "options": ["A. sign up for twelve months.", "B. pay in cash.", "C. join before Thursday."], "answer": "A" },
+            { "id": "l10", "type": "mcq", "prompt": "What must members do to park for free?", "options": ["A. Show their membership card", "B. Register their number plate", "C. Arrive before 4 p.m."], "answer": "B" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "reading-sample-1",
+  "module": "reading",
+  "title": "Reading Sample 1: Farming on City Rooftops",
+  "description": "One Academic-style passage with 13 questions. Original Lexicon sample content.",
+  "durationMinutes": 20,
+  "sections": [
+    {
+      "title": "Passage 1: Farming on City Rooftops",
+      "passage": [
+        "A. For most of the twentieth century, the flat roofs of city buildings were treated as dead space: places for water tanks, ventilation units and little else. Over the past two decades, however, a growing number of architects, entrepreneurs and community groups have begun to see these surfaces as land waiting to be used. In cities from Singapore to Montreal, rooftops now support vegetable beds, greenhouses and even small orchards.",
+        "B. The appeal is easy to understand. Urban populations are rising, and the distance between the farm and the dinner plate has grown steadily. Food that is grown on the edge of a city, or in another country, must be packed, refrigerated and transported, and each step adds cost and carbon emissions. A rooftop farm, by contrast, can deliver lettuce to a restaurant downstairs within hours of harvest. Supporters argue that this freshness is the main reason chefs are willing to pay higher prices for rooftop produce.",
+        "C. Rooftop farms also offer benefits to the buildings beneath them. A layer of soil and plants acts as insulation, keeping upper floors cooler in summer and warmer in winter. One study of a large commercial greenhouse in a northern city found that the building below used around a quarter less energy for heating than similar buildings nearby. Green roofs also absorb rainwater, which reduces the pressure on city drains during heavy storms.",
+        "D. Yet the obstacles are considerable. The first is weight. Wet soil is extremely heavy, and many older buildings were never designed to carry such a load. Before any planting can begin, engineers must assess whether the roof structure needs strengthening, a process that can cost more than the farm itself. For this reason, many operators choose hydroponic systems, in which plants grow in shallow channels of nutrient-rich water rather than in soil. These systems are lighter, but they require pumps, sensors and a reliable electricity supply.",
+        "E. Access is a second difficulty. Workers, tools and harvested crops must all travel up and down the building, often in lifts shared with offices or apartments. Insurance companies may also be cautious about allowing members of the public onto a roof, which limits the educational tours that many community farms would like to offer.",
+        "F. Perhaps the most debated question is whether rooftop farming can make a meaningful contribution to a city's food supply. Critics point out that even if every suitable roof in a large city were planted, the harvest would feed only a small fraction of its residents, and almost none of their need for staple foods such as rice or wheat. Rooftop farms tend to grow high-value crops such as herbs, salad leaves and tomatoes, which earn money quickly but supply relatively few calories.",
+        "G. Supporters accept these limits but argue that the value of rooftop farms cannot be measured in calories alone. Urban farms, they say, reconnect city dwellers with the way food is produced, provide training and jobs, and create green spaces in districts that have few parks. Several cities now offer tax reductions to building owners who install green roofs, suggesting that local governments see benefits beyond the harvest itself. Whether rooftop farming becomes a permanent feature of urban life may depend less on its yields than on how cities choose to value these wider effects."
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 1–5. Do the following statements agree with the information in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "questions": [
+            { "id": "r1", "type": "tfng", "prompt": "Rooftops in the twentieth century were commonly used for growing food.", "answer": "FALSE" },
+            { "id": "r2", "type": "tfng", "prompt": "Chefs value rooftop produce mainly because it is fresh.", "answer": "TRUE" },
+            { "id": "r3", "type": "tfng", "prompt": "Green roofs help to reduce flooding in city streets during storms.", "answer": "TRUE" },
+            { "id": "r4", "type": "tfng", "prompt": "Hydroponic systems produce larger harvests than soil-based systems.", "answer": "NOT GIVEN" },
+            { "id": "r5", "type": "tfng", "prompt": "Most rooftop farms grow staple crops such as rice and wheat.", "answer": "FALSE" }
+          ]
+        },
+        {
+          "instructions": "Questions 6–9. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            { "id": "r6", "type": "mcq", "prompt": "According to paragraph C, the building below the greenhouse used", "options": ["A. about 25% less heating energy than similar buildings.", "B. half as much electricity as similar buildings.", "C. no heating at all during the winter.", "D. more energy in summer than in winter."], "answer": "A" },
+            { "id": "r7", "type": "mcq", "prompt": "Why do many operators choose hydroponic systems?", "options": ["A. They need no electricity.", "B. They are lighter than soil.", "C. They are cheaper to insure.", "D. They grow staple crops well."], "answer": "B" },
+            { "id": "r8", "type": "mcq", "prompt": "What limits the educational tours offered by community farms?", "options": ["A. A lack of trained guides", "B. Complaints from residents", "C. Caution from insurance companies", "D. The noise of hydroponic pumps"], "answer": "C" },
+            { "id": "r9", "type": "mcq", "prompt": "What does the writer suggest in the final paragraph?", "options": ["A. Rooftop farming will soon feed most city residents.", "B. Tax reductions for green roofs should be removed.", "C. The future of rooftop farms depends on how cities value their wider benefits.", "D. Rooftop farms should switch to high-calorie crops."], "answer": "C" }
+          ]
+        },
+        {
+          "instructions": "Questions 10–13. Complete the sentences. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "questions": [
+            { "id": "r10", "type": "gap", "prompt": "Before planting, engineers check whether the roof structure needs ___.", "answer": ["strengthening"] },
+            { "id": "r11", "type": "gap", "prompt": "In hydroponic systems, plants grow in shallow channels of nutrient-rich ___.", "answer": ["water"] },
+            { "id": "r12", "type": "gap", "prompt": "Workers and crops often travel in ___ shared with offices or apartments.", "answer": ["lifts"] },
+            { "id": "r13", "type": "gap", "prompt": "Crops such as herbs and salad leaves earn money quickly but supply relatively few ___.", "answer": ["calories"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
